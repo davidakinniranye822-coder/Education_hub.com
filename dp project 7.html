@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Education Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI", sans-serif; }
+body { background:#f4f6f8; color:#222; line-height:1.7; overflow-x:hidden; }
+header { background:#0d1b2a; color:white; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+nav a { color:white; margin-right:20px; text-decoration:none; font-weight:500; cursor:pointer; }
+nav a:hover{ text-decoration:underline; }
+.auth button { background:#1b9aaa; border:none; padding:8px 15px; color:white; border-radius:5px; cursor:pointer; transition:0.3s; }.auth button:hover { background:#16818e; }
+
+/* HERO / HOME */
+.hero { padding:150px 40px; background:linear-gradient(to right, #1b263b, #415a77); color:white; text-align:center; }
+.hero h1 { font-size:3.5rem; margin-bottom:20px; animation:fadeInDown 1s ease; }
+.hero p { max-width:800px; margin:auto; font-size:1.2rem; animation:fadeInUp 1s ease; }
+@keyframes fadeInDown { from{opacity:0; transform:translateY(-50px);} to{opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp { from{opacity:0; transform:translateY(50px);} to{opacity:1; transform:translateY(0);} }
+
+/* SECTIONS */
+section{padding:80px 40px; display:none;}
+section.active{display:block; animation:fadeIn 1s ease;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);} }
+.section-title{ text-align:center; font-size:2.2rem; margin-bottom:40px; color:#0d1b2a; }
+
+/* CARDS */
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; }
+.card { background:white; border-radius:12px; overflow:hidden; cursor:pointer; transition:transform .4s, box-shadow .4s; }
+.card:hover{ transform:translateY(-10px); box-shadow:0 20px 50px rgba(0,0,0,.2); }
+.card img{ width:100%; height:260px; object-fit:cover; }
+.card div{ padding:20px; }
+
+/* COMMENTS */
+.comments { max-width:700px; margin:auto; }
+textarea{ width:100%; padding:14px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; resize:none; }
+.comments button{ background:#1b9aaa; border:none; padding:12px 20px; color:white; border-radius:5px; cursor:pointer; transition:0.3s; }
+.comments button:hover{ background:#16818e; }
+.comment-box{ background:white; padding:15px; margin-top:15px; border-left:5px solid #1b9aaa; border-radius:5px; }
+
+/* FOOTER */
+footer{ background:#0d1b2a; color:white; padding:50px 40px; margin-top:60px; text-align:center; }
+
+/* LONG HOME CONTENT */
+.home-content { max-width:900px; margin:50px auto; text-align:left; color:black; } /* <-- changed from white to black */
+.home-content h2 { font-size:2rem; margin-bottom:20px; }
+.home-content p { margin-bottom:15px; font-size:1.1rem; }
+
+/* AUDIO CONTROLS */
+audio { display:block; margin:20px auto; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a onclick="show('home')">Home</a>
+    <a onclick="show('goals')">Goals</a>
+    <a onclick="show('vision')">Vision</a>
+    <a onclick="show('about')">About</a>
+    <a onclick="show('programs')">Programs</a>
+    <a onclick="show('students')">Students</a>
+  </nav>
+  <div class="auth"><button>Sign Up / Login</button></div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <h1>Education Hub</h1>
+    <p>A platform for curious minds: thinkers, creators, and future leaders. Explore, learn, innovate, and grow with us.</p>
+  </div>
+  <div class="home-content">
+    <h2>Welcome to Education Hub</h2>
+    <p>At Education Hub, education is more than just lessons — it's an experience. We provide students with a rich environment to explore their interests, understand the world, and develop practical skills that last a lifetime.</p>
+    <p>Here, every student is encouraged to ask questions, solve problems creatively, and push the boundaries of knowledge. Whether you are curious about science, technology, arts, or leadership, we have a program designed to expand your horizons.</p>
+    <p>Example: A student curious about physics can explore simulations, experiments, and projects that demonstrate the principles in action — not just memorize formulas.</p>
+    <p>Example: An aspiring tech innovator can experiment with coding challenges, AI tools, and hands-on problem-solving tasks, preparing for real-world applications.</p>
+    <p>This is where curiosity meets structure, creativity meets discipline, and potential turns into excellence.</p>
+  </div>
+  <audio controls autoplay loop>
+    <!-- You can replace this URL with any audio file you want -->
+    <source src="https://www.bensound.com/bensound-music/bensound-summer.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <h2 class="section-title">Our Goals</h2>
+  <p>Education Hub's main goals:</p>
+  <ul>
+    <li>Develop critical thinking and problem-solving skills in all students.</li>
+    <li>Provide opportunities for creativity and innovation across disciplines.</li>
+    <li>Foster ethical leadership and responsibility in learners.</li>
+    <li>Encourage lifelong curiosity and a love for learning.</li>
+    <li>Connect students to real-world applications of knowledge.</li>
+  </ul>
+  <p>Example: Our goal is not only to teach chemistry formulas, but to demonstrate how chemical reactions shape everyday life, from cooking to environmental solutions.</p>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <h2 class="section-title">Our Vision</h2>
+  <p>We envision a world where education is engaging, practical, and inspiring. Students will learn by doing, exploring, and thinking critically. We aim to create global citizens capable of solving tomorrow's challenges today.</p>
+  <p>Example: Technology integration in learning allows students to create apps, robots, or data projects that have real impact in their communities.</p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About Education Hub</h2>
+  <p>Education Hub is a digital learning platform designed to combine structured education with creativity and exploration. We integrate academic excellence, innovation, and leadership development in a seamless, interactive environment.</p>
+  <p>Example: A student may start a project combining art and coding, turning their creativity into a functional digital product.</p>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <h2 class="section-title">Focus Areas</h2>
+  <div class="cards">
+    <div class="card" onclick="showDetail('Academic Excellence','Our academic programs focus on deep understanding, reasoning, and application rather than rote memorization. Students engage in experiments, discussions, and projects. Example: physics labs, math modeling, science fairs.')">
+      <img src="c:\Users\Comp1\Downloads\leon-wu-LLfRMRT-9AY-unsplash (2).jpg" alt="Academics">
+      <div>
+        <h3>Academic Excellence</h3>
+        <p>Strong foundations and critical thinking.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="showDetail('Technology & Innovation','Students explore coding, robotics, AI, and creative tech solutions. Emphasis on problem-solving and real-world applications. Example: building a simple AI program to solve math problems.')">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" alt="Technology">
+      <div>
+        <h3>Technology & Innovation</h3>
+        <p>Future-ready skills and creativity.</p>
+      </div>
+    </div>
+
+    <div class="card" onclick="showDetail('Leadership Development','Focus on ethical leadership, communication, teamwork, and responsibility. Example: leading a class project or community initiative.')">
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" alt="Leadership">
+      <div>
+        <h3>Leadership Development</h3>
+        <p>Ethical and responsible leadership.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL SECTION -->
+<section id="detail">
+  <h2 class="section-title" id="detailTitle"></h2>
+  <p id="detailText"></p>
+</section>
+
+<!-- STUDENT COMMENTS -->
+<section id="students">
+  <h2 class="section-title">Student Portfolio & Comments</h2>
+  <div class="comments">
+    <textarea id="commentText" placeholder="Write about yourself..."></textarea>
+    <button onclick="addComment()">Submit</button>
+    <div id="commentList"></div>
+  <div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Email: info@educationhub.com | Phone: +234 000 000 0000</p>
+  <p>Address: Lugbe, Abuja, Nigeria | Zip: 900001</p>
+</footer>
+
+<script>
+// Section navigation
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+gc
+// Show detailed content for program cards
+function showDetail(title, text){
+  show('detail');
+  document.getElementById('detailTitle').innerText = title;
+  document.getElementById('detailText').innerText = text;
+}
+
+// Add student comment
+function addComment(){
+  const text = document.getElementById('commentText').value;
+  if(!text) return;
+  const div = document.createElement('div');
+  div.className='comment-box';
+  div.innerText=text;
+  document.getElementById('commentList').appendChild(div);
+  document.getElementById('commentText').value='';
+}
+</script>
+
+</body>
+</html>
